@@ -32,7 +32,7 @@ reddito 2026 = periodo + FSTA nov '25
 ## Limiti
 
 - Pensato per chi ha **iniziato la NASpI l'8/11/2025** e **non ha altri redditi nel 2026**.
-- È una stima per cassa (pagamenti ricevuti nel 2026). Il dato ufficiale è quello della **Certificazione Unica INPS**.
+- È una stima che conta i pagamenti ricevuti nel 2026. Il dato ufficiale è quello della **Certificazione Unica INPS**.
 - Non sostituisce la consulenza di un CAF o di un professionista.
 
 ## Pubblicazione
