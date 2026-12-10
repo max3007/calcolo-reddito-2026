@@ -36,3 +36,7 @@ reddito 2026 = periodo + FSTA nov '25
 ## Pubblicazione con GitHub Pages
 
 Settings → Pages → *Deploy from a branch* → scegli il branch e la cartella `/ (root)`. Il file `.nojekyll` evita l'elaborazione Jekyll.
+
+## Licenza
+
+Distribuito con licenza [MIT](LICENSE): puoi usarlo, modificarlo e ridistribuirlo liberamente.
