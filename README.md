@@ -1,5 +1,7 @@
 # Calcolo reddito 2026 – NASpI + FSTA
 
+**Online:** https://calcolo-reddito-2026.vercel.app
+
 Pagina web statica (un solo file, `index.html`) che stima il **reddito complessivo 2026** di chi percepisce la **NASpI** insieme all'integrazione del **Fondo di Solidarietà per il Trasporto Aereo (FSTA)**.
 
 ## Come si usa
@@ -33,7 +35,11 @@ reddito 2026 = periodo + FSTA nov '25
 - È una stima per cassa (pagamenti ricevuti nel 2026). Il dato ufficiale è quello della **Certificazione Unica INPS**.
 - Non sostituisce la consulenza di un CAF o di un professionista.
 
-## Pubblicazione con GitHub Pages
+## Pubblicazione
+
+La pagina è pubblicata su **Vercel** come sito statico, senza build: basta servire `index.html`.
+
+### In alternativa: GitHub Pages
 
 Settings → Pages → *Deploy from a branch* → scegli il branch e la cartella `/ (root)`. Il file `.nojekyll` evita l'elaborazione Jekyll.
 
