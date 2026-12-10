@@ -56,7 +56,8 @@ tr:last-child td{border-bottom:0;border-top:2px solid var(--ink);font-weight:600
 details{background:var(--teal-soft);border-radius:8px;padding:12px 16px;font-size:14px}
 summary{cursor:pointer;font-weight:600;color:var(--teal)}
 details[open] summary{margin-bottom:8px}
-details ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
+details ul,details ol{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
+.guide{background:var(--field);border:1px solid var(--rule)}
 pre{margin:8px 0 0;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap}
 footer{border-top:1px solid var(--rule);padding-top:16px;font-size:13px;color:var(--mute);display:grid;gap:4px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
@@ -80,6 +81,19 @@ footer{border-top:1px solid var(--rule);padding-top:16px;font-size:13px;color:va
     <h1>Reddito 2026 NASpI + FSTA</h1>
     <p class="mute">Inserisci tre importi lordi presi dal dettaglio pagamenti INPS (la voce "INDENNITA +" nelle note del mandato).</p>
   </header>
+
+  <details class="guide" id="guide">
+    <summary>Dove trovo gli importi nel sito INPS</summary>
+    <ol>
+      <li>Vai su <a href="https://www.inps.it" target="_blank" rel="noopener">inps.it</a>, premi <b>Accedi</b> ed entra con SPID, CIE o CNS.</li>
+      <li>Nella barra di ricerca scrivi <b>Fascicolo</b>, apri <b>Fascicolo previdenziale del cittadino</b> e premi <b>Utilizza lo strumento</b>.</li>
+      <li>Nel menu del Fascicolo apri la sezione dei <b>Pagamenti</b> e scegli l'anno: compare il riepilogo dei pagamenti eseguiti.</li>
+      <li>Nella riga del pagamento premi il testo nella colonna <b>Note</b>: si apre il <b>Dettaglio pagamenti</b> con le singole voci.</li>
+      <li>Copia l'importo <b>lordo</b> della voce <b>"INDENNITA +"</b>. NASpI e FSTA sono pagamenti separati: apri il dettaglio di entrambi, per lo stesso mese.</li>
+      <li>Per il terzo campo ripeti con il pagamento NASpI di <b>gennaio 2026</b>.</li>
+    </ol>
+    <p class="mute" style="margin-top:8px">I pagamenti degli ultimi due mesi possono non comparire ancora nel Fascicolo: in quel caso usa il servizio <b>Stato di un pagamento</b> nell'area MyINPS. I nomi dei menu possono cambiare nel tempo.</p>
+  </details>
 
   <form id="frm" autocomplete="off" novalidate>
     <p class="sample" id="sampleTag"><span>Valori di esempio: sostituiscili con i tuoi.</span></p>
@@ -126,7 +140,6 @@ reddito 2026 = periodo + FSTA nov '25</pre>
 
   <footer>
     <p>I dati restano nel tuo browser e non vengono inviati da nessuna parte. È una stima, non una consulenza fiscale.</p>
-    <p>Software libero con <a href="https://github.com/max3007/calcolo-reddito-2026/blob/HEAD/LICENSE">licenza MIT</a> · <a href="https://github.com/max3007/calcolo-reddito-2026">codice sorgente</a></p>
   </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
