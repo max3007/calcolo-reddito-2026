@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddito 2026 NASpI e FSTA</title>
+<meta name="claude:search" content="Calcolo semplice del reddito 2026 di chi riceve NASpI e integrazione del Fondo Trasporto Aereo. Si inseriscono tre importi lordi presi dai pagamenti INPS e compare subito il reddito complessivo stimato dell'anno, con il dettaglio del conto.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap">
+<style>
+/* VOICE: semplice e preciso. IDEA: un foglio di calcolo da tre righe. PICTURE: la cifra del reddito 2026, grande.
+   COLOUR and TYPE: bianco, inchiostro, verde petrolio; Libre Caslon per titolo e cifra, Inter per il resto. LAYOUT: una colonna stretta. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5a6066,#9aa6a8);--teal:light-dark(#0b5d63,#5fc3c9);--rule:light-dark(#d9dddf,#26383a);--field:light-dark(#f6f7f8,#121c1e);--warn:light-dark(#9a5b00,#f0b35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:clamp(24px,5vw,48px) max(5vw,16px);display:grid;gap:24px}
+h1{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(32px,6vw,42px);line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}.mute{color:var(--mute);font-size:14px}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+input{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--field);color:var(--ink);width:100%;font-variant-numeric:tabular-nums}
+input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.sample{font-size:13px;color:var(--warn)}
+.out{border-top:3px solid var(--teal);padding-top:16px;display:grid;gap:12px}
+.num{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(44px,11vw,64px);line-height:1;color:var(--teal);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:7px 0;border-bottom:1px solid var(--rule)}
+td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:12px}
+tr:last-child td{border-bottom:0;border-top:2px solid var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:grid;gap:8px">
+    <h1>Reddito 2026 NASpI + FSTA</h1>
+    <p class="mute">Inserisci tre importi lordi presi dal dettaglio pagamenti INPS (la voce "INDENNITA +" nelle note del mandato).</p>
+  </header>
+
+  <form id="frm" autocomplete="off">
+    <p class="sample" id="sampleTag">Valori di esempio: sostituiscili con i tuoi.</p>
+    <label for="nL">NASpI lorda di un mese da 30 giorni<input id="nL" inputmode="decimal"></label>
+    <label for="fL">FSTA lorda dello stesso mese<input id="fL" inputmode="decimal"></label>
+    <label for="n0">NASpI lorda di gennaio 2026<input id="n0" inputmode="decimal"></label>
+    <p class="mute">Per il primo e il secondo campo va bene qualunque mese da 30 giorni, febbraio escluso. Il terzo serve per la FSTA arretrata di novembre 2025, pagata a marzo 2026.</p>
+  </form>
+
+  <section class="out" aria-live="polite">
+    <p class="mute">Reddito complessivo 2026 stimato</p>
+    <div class="num" id="r">—</div>
+    <table id="t"></table>
+    <p class="mute">Vale per chi ha iniziato la NASpI l'8/11/2025 e non ha altri redditi nel 2026. Conta i pagamenti arrivati nel 2026: da dicembre 2025 a novembre 2026 (358 giorni, l'INPS conta 30 giorni al mese e 28 a febbraio) più la FSTA di novembre 2025. Il dato ufficiale sarà nella Certificazione Unica INPS.</p>
+  </section>
+</div>
+
+<script>
+{
+const KEY='reddito-2026-naspi-fsta-v1';
+const EX={nL:'905,40',fL:'2.414,10',n0:'1.144,70',ex:true};
+const $=id=>document.getElementById(id);
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||typeof S!=='object')S={...EX};
+const num=v=>{let s=String(v??'').trim().replace(/[€\s]/g,'');if(!s)return 0;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isNaN(n)?0:n};
+const eur=(n,d=2)=>n.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d})+' €';
+function calc(){
+  const nL=num(S.nL),fL=num(S.fL),n0=num(S.n0);
+  if(!(nL+fL)){$('r').textContent='—';$('t').innerHTML='';return}
+  const day=(nL+fL)/30,main=day*358,fNov=Math.max(0,day*23-n0*23/30),R=main+fNov;
+  $('r').textContent=eur(R,0);
+  $('t').innerHTML=[
+    ['Lordo NASpI + FSTA al giorno',eur(day)],
+    ['Dicembre 2025 – novembre 2026: 358 giorni',eur(main)],
+    ['FSTA di novembre 2025 (23 giorni), pagata nel 2026',eur(fNov)],
+    ['Reddito 2026',eur(R)]
+  ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+}
+for(const id of ['nL','fL','n0']){$(id).value=S[id]??'';$(id).addEventListener('input',e=>{S[id]=e.target.value;if(S.ex){S.ex=false;$('sampleTag').hidden=true}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(err){}calc()})}
+$('sampleTag').hidden=!S.ex;
+$('frm').addEventListener('submit',e=>e.preventDefault());
+calc();
+}
+</script>
+</body>
+</html>
